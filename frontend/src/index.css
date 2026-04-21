@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Ocean Color Palette */
+  --ocean-dark: #091e3a;
+  --ocean-mid: #2f80ed;
+  --ocean-light: #2d9ee0;
+  --ocean-surface: #56ccf2;
+  --coral-accent: #ff6b6b;
+  --coral-light: #ff8e8b;
+  --kelp-green: #2ecc71;
+  --sand-lite: #f5f0e1;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-blur: blur(12px);
+
+  /* Typography */
+  --font-main: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: white;
+  min-height: 100vh;
+  overflow: hidden; /* Prevent scrolling, ocean should be contained */
+  background: linear-gradient(180deg, var(--ocean-light) 0%, var(--ocean-mid) 40%, var(--ocean-dark) 100%);
+  position: relative;
+}
+
+/* Dynamic background animation for water feel */
+@keyframes waterMovement {
+  0% { transform: translateY(0) scale(1.0); }
+  50% { transform: translateY(-20px) scale(1.05); }
+  100% { transform: translateY(0) scale(1.0); }
+}
+
+.ocean-background {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.input-glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255,255,255, 0.3);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-family: var(--font-main);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-glass::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+.input-glass:focus {
+  border-color: var(--ocean-surface);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 12px rgba(86, 204, 242, 0.4);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--ocean-light), var(--ocean-mid));
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(45, 158, 224, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(45, 158, 224, 0.5);
+}
+
+.btn-coral {
+  background: linear-gradient(135deg, var(--coral-accent), #d14d4d);
+  color: white;
+  border: none;
+}
+
+/* Animations for subtle UX */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Fish Animation Basics */
+@keyframes swimMotion {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(150px); }
+}
+
+@keyframes swimFlip {
+  0%, 45% { transform: scaleX(1); }
+  50%, 95% { transform: scaleX(-1); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes swimOff {
+  to { transform: translateX(200vw); opacity: 0; }
+}
+
+.swim-off {
+  animation: swimOff 3s ease-in forwards !important;
+}
+
+/* Basic utility layout classes */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.w-full { width: 100%; }
+
+/* Action Buttons for Fish Menu */
+.action-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: all 0.2s ease;
+  width: 100%;
+}
+.action-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.done-btn:hover { background: rgba(46, 204, 113, 0.4); border-color: rgba(46, 204, 113, 0.8); }
+.delete-btn:hover { background: rgba(231, 76, 60, 0.4); border-color: rgba(231, 76, 60, 0.8); }
+
+/* New Canvas Animations */
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+@keyframes fishWobble {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-4deg); }
+  50% { transform: translate(-50%, -50%) rotate(4deg); }
+}
+
+@keyframes fishSwimAway {
+  to { transform: translate(-50%, -50%) translateX(200vw); opacity: 0; }
+}
